@@ -1,0 +1,11 @@
+data:
+  url: "https://raw.githubusercontent.com/martj42/international_results/master/results.csv"
+  local_path: "data/results.csv"
+  start_year: 2000
+
+model:
+  save_path: "models/rf_model.joblib"
+  features_scaler_path: "models/scaler.joblib"
+  label_encoder_path: "models/label_encoder.joblib"
+  n_estimators: 100
+  random_state: 42
