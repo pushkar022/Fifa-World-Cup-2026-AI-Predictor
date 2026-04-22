@@ -3,6 +3,16 @@ import pandas as pd
 from itertools import combinations
 import random
 
+WORLD_CUP_TEAMS = [
+    "Australia", "Iraq", "Iran", "Japan", "Jordan", "South Korea", "Qatar", "Saudi Arabia", "Uzbekistan",
+    "Algeria", "Cape Verde", "DR Congo", "Ivory Coast", "Egypt", "Ghana", "Morocco", "Senegal", "South Africa", "Tunisia",
+    "Canada", "Mexico", "United States", "Panama", "Curaçao", "Haiti",
+    "Argentina", "Brazil", "Colombia", "Ecuador", "Paraguay", "Uruguay",
+    "New Zealand",
+    "Austria", "Belgium", "Bosnia and Herzegovina", "Croatia", "Czech Republic", "England", "France", "Germany",
+    "Netherlands", "Norway", "Portugal", "Scotland", "Spain", "Sweden", "Switzerland", "Turkey"
+]
+
 def predict_match(home, away, model, scaler, state, is_neutral=True):
     team_stats = state['team_stats']
     h2h_stats = state['h2h_stats']
@@ -74,18 +84,7 @@ def simulate_world_cup(model, scaler, state):
     logs = []
     logs.append("\nStarting FIFA World Cup 2026 Simulation...")
     
-    teams = [
-        "Argentina", "Brazil", "France", "England", "Belgium", 
-        "Portugal", "Netherlands", "Spain", "Italy", "Croatia",
-        "United States", "Mexico", "Uruguay", "Colombia", "Germany",
-        "Morocco", "Switzerland", "Japan", "Senegal", "Iran",
-        "Denmark", "South Korea", "Australia", "Ukraine", "Austria",
-        "Sweden", "Hungary", "Wales", "Poland", "Serbia",
-        "Ecuador", "Peru", "Chile", "Turkey", "Nigeria",
-        "Algeria", "Egypt", "Cameroon", "Canada", "Mali",
-        "Ivory Coast", "Saudi Arabia", "Qatar", "Costa Rica", "Panama",
-        "New Zealand", "Venezuela", "Ghana"
-    ]
+    teams = WORLD_CUP_TEAMS.copy()
     
     random.seed(42)
     np.random.seed()

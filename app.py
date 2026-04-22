@@ -1,7 +1,7 @@
 import streamlit as st
 import joblib
 import pandas as pd
-from src.simulator import predict_match
+from src.simulator import predict_match, WORLD_CUP_TEAMS
 from src.config import load_config
 import os
 import matplotlib.pyplot as plt
@@ -56,6 +56,15 @@ st.markdown("""
         border-radius: 10px;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     }
+    
+    /* Uniform Image Sizes for Players */
+    .player-img {
+        height: 220px;
+        object-fit: cover;
+        object-position: top center;
+        width: 100%;
+        border-radius: 8px;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -76,7 +85,7 @@ except Exception as e:
     st.error("Could not load model assets. Please run `python main.py --train` first.")
     st.stop()
 
-teams = sorted(list(state['team_stats'].keys()))
+teams = sorted(WORLD_CUP_TEAMS)
 
 st.markdown("### ⭐ Tournament Stars")
 cols1 = st.columns(5)
@@ -90,7 +99,12 @@ player_images = {
 
 for col, (player, img_url) in zip(cols1, player_images.items()):
     with col:
-        st.image(img_url, caption=player, use_container_width=True)
+        st.markdown(f'''
+            <div style="text-align: center;">
+                <img class="player-img" src="{img_url}" alt="{player}">
+                <p style="color: #A0AEC0; margin-top: 8px; font-size: 0.9rem;">{player}</p>
+            </div>
+        ''', unsafe_allow_html=True)
 
 st.markdown("### 🚀 Best Young Talents")
 cols2 = st.columns(5)
@@ -104,7 +118,12 @@ young_talents = {
 
 for col, (player, img_url) in zip(cols2, young_talents.items()):
     with col:
-        st.image(img_url, caption=player, use_container_width=True)
+        st.markdown(f'''
+            <div style="text-align: center;">
+                <img class="player-img" src="{img_url}" alt="{player}">
+                <p style="color: #A0AEC0; margin-top: 8px; font-size: 0.9rem;">{player}</p>
+            </div>
+        ''', unsafe_allow_html=True)
 
 st.markdown("---")
 st.header("Predictions & Analysis")
@@ -145,6 +164,7 @@ with tab1:
             ax.spines['left'].set_visible(False)
             ax.get_xaxis().set_ticks([])
             
+            fig.tight_layout()
             st.pyplot(fig)
 
 with tab2:
